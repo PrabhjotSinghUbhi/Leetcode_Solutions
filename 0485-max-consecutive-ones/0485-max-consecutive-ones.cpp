@@ -1,16 +1,15 @@
 class Solution {
 public:
     int findMaxConsecutiveOnes(vector<int>& nums) {
-        int maxCount = 0;
-        int count = 0;
-        for (const auto& i : nums) {
-            if (i == 1) {
-                count++;
-                maxCount = max(count, maxCount);
+        int cnt = 0, maxCnt = 0;
+        for(int x : nums) {
+            if(x == 1) {
+                cnt += 1;
+                maxCnt = max(maxCnt, cnt);
             } else {
-                count = 0;
+                cnt = 0;
             }
         }
-        return maxCount;
+        return maxCnt;
     }
 };
